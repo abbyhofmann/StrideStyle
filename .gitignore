@@ -28,6 +28,7 @@ DerivedData/
 *.xcscmblueprint
 *.xccheckout
 build/
+**/GoogleService-Info*.plist
 
 ################################
 # Swift Package Manager
