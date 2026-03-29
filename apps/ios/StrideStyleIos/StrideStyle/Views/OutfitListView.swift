@@ -1,43 +1,40 @@
-//
-//  OutfitListView.swift
-//  StrideStyle
-//
-//  Created by Abby Hofmann on 1/10/26.
-//
-
-
 import SwiftUI
 
 struct OutfitListView: View {
-//    @State private var outfits: [Outfit] = []
-//
-//    var body: some View {
-//        List(outfits) { outfit in
-//            Text("\(outfit.top) + \(outfit.bottom)")
-//        }
-//        .onAppear {
-//            APIClient.shared.apiRequest(path: "/outfits") { data in
-//                guard let data = data else { return }
-//                if let decoded = try? JSONDecoder().decode([Outfit].self, from: data) {
-//                    DispatchQueue.main.async {
-//                        self.outfits = decoded
-//                    }
-//                }
-//            }
-//        }
-//    }
+
     @EnvironmentObject var authVM: AuthViewModel
+    @StateObject private var viewModel = OutfitListViewModel()
 
-        var body: some View {
-            VStack(spacing: 20) {
-                Text("Welcome!")
-                    .font(.title)
+    var body: some View {
+        NavigationView {
+            Group {
+                if viewModel.isLoading {
+                    ProgressView()
+                } else if let error = viewModel.errorMessage {
+                    Text(error)
+                } else {
+                    // todo - update content displayed here 
+                    List(viewModel.outfits) { outfit in
+                        VStack(alignment: .leading) {
+                            Text("Activity: \(outfit.activity?.type.rawValue ?? "Unknown")")
 
-                Button("Log Out") {
+                            if let distance = outfit.activity?.distanceMiles {
+                                Text("\(distance, specifier: "%.1f") miles")
+                                    .font(.subheadline)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("My Outfits")
+            .toolbar {
+                Button("Logout") {
                     authVM.signOut()
                 }
-                .foregroundColor(.red)
             }
-            .padding()
         }
+        .task {
+            await viewModel.loadOutfits()
+        }
+    }
 }

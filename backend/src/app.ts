@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
-import outfitRoutes from "./routes/outfits.ts";
+import outfitRoutes from "./routes/outfits";
+import clothingRoutes from "./routes/clothing";
 import mongoose from "mongoose";
 import { requireAuth, AuthRequest } from "./middleware/requireAuth";
 
@@ -12,6 +13,7 @@ app.use(express.json());
 app.get("/health", (_, res) => res.send("OK"));
 
 app.use("/outfits", outfitRoutes);
+app.use("/clothing", clothingRoutes);
 
 // TODO - remove, this is temporary to test db connection: visit http://localhost:4000/db-test
 app.get("/db-test", async (_, res) => {
