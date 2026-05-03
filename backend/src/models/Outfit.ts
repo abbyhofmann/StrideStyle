@@ -1,35 +1,96 @@
 import { Schema, model } from "mongoose";
 
-const OutfitSchema = new Schema({
-  userId: { type: String, required: true },
-
-  clothing: {
-    top: String,
-    bottom: String,
-    shoe: String,
-    outerwear: String,
-    accessories: [String],
-  },
-
-  activity: {
-    type: String,
-    distanceMiles: Number,
-    durationMinutes: Number,
-  },
-
-  dateWorn: Date,
-  location: {
-    name: String,
-    coordinates: {
-      type: { type: String, default: "Point" },
-      coordinates: [Number],
+const ActivitySchema = new Schema(
+  {
+    activityCategory: {
+      type: String,
+      enum: ["run", "walk", "hike", "ski", "cycle", "gym", "other"],
+      required: true,
+    },
+    distanceMiles: {
+      type: Number,
+      default: null,
+    },
+    durationMinutes: {
+      type: Number,
+      default: null,
+    },
+    effort: {
+      type: String,
+      enum: ["easy", "moderate", "hard"],
+      default: null,
+    },
+    descriptiveTitle: {
+      type: String,
+      maxlength: 50,
+      required: true,
     },
   },
+  { _id: false }
+);
 
-  weather: Object,
-  rating: Object,
-  photoUrl: String,
-});
+const RatingSchema = new Schema(
+  {
+    stars: {
+      type: Number,
+      min: 1,
+      max: 5,
+      required: true,
+    },
+    temperatureComfort: {
+      type: String,
+      enum: ["too_cold", "just_right", "too_hot"],
+      required: true,
+    },
+    comment: {
+      type: String,
+      maxlength: 500,
+    },
+  },
+  { _id: false }
+);
+
+const LocationSchema = new Schema(
+  {
+    name: String,
+    coordinates: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
+    },
+  },
+  { _id: false }
+);
+
+const OutfitSchema = new Schema(
+  {
+    userId: { type: String, required: true },
+    clothing: {
+      top: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
+      bottom: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
+      shoe: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
+      outerwear: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
+      accessories: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
+    },
+    activity: { type: ActivitySchema, required: true },
+    dateWorn: Date,
+    location: LocationSchema,
+    weather: {
+      temperatureF: Number,
+      windMph: Number,
+      conditions: String,
+    },
+    rating: RatingSchema,
+    photoUrl: String,
+  },
+  { timestamps: true }
+);
 
 OutfitSchema.index({ "location.coordinates": "2dsphere" });
 

@@ -20,7 +20,7 @@ struct Outfit: Codable, Identifiable {
     }
 
     struct Activity: Codable {
-        let type: ActivityCategory
+        let activityCategory: ActivityCategory
         let distanceMiles: Double?
         let durationMinutes: Double?
         let effort: EffortCategory?
