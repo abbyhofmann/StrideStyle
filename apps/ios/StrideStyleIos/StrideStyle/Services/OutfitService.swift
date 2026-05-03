@@ -11,7 +11,7 @@ class OutfitService {
 
     func fetchMyOutfits() async throws -> [Outfit] {
 
-        let data = try await APIClient.shared.apiRequest(path: "/outfits/me")
+        let data = try await APIClient.shared.apiRequest(path: "/outfit/me")
 
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
@@ -27,7 +27,7 @@ class OutfitService {
             let body = try encoder.encode(outfit)
 
             let data = try await APIClient.shared.apiRequest(
-                path: "/outfits",
+                path: "/outfit",
                 method: "POST",
                 body: body
             )

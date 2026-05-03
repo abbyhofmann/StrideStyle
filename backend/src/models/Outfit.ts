@@ -2,7 +2,7 @@ import { Schema, model } from "mongoose";
 
 const ActivitySchema = new Schema(
   {
-    activityCategory: {
+    type: {
       type: String,
       enum: ["run", "walk", "hike", "ski", "cycle", "gym", "other"],
       required: true,
@@ -80,7 +80,7 @@ const OutfitSchema = new Schema(
     },
     activity: { type: ActivitySchema, required: true },
     dateWorn: Date,
-    location: LocationSchema,
+    location: { type: LocationSchema, required: true },
     weather: {
       temperatureF: Number,
       windMph: Number,

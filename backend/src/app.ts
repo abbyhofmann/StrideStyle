@@ -12,7 +12,7 @@ app.use(express.json());
 
 app.get("/health", (_, res) => res.send("OK"));
 
-app.use("/outfits", outfitRoutes);
+app.use("/outfit", outfitRoutes);
 app.use("/clothing", clothingRoutes);
 
 // TODO - remove, this is temporary to test db connection: visit http://localhost:4000/db-test
