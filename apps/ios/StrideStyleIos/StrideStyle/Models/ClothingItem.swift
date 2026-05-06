@@ -34,4 +34,15 @@ struct ClothingItem: Codable, Identifiable {
         case createdAt
         case updatedAt
     }
+    
+    var clothingItemIcon: String {
+        switch category {
+        case .top:  return "tshirt"
+        case .bottom:  return "trousers"
+        case .shoe: return "shoe"
+        case .outerwear:   return "jacket"
+        case .accessory:  return "hat.cap"
+        default:        return "hanger"
+        }
+    }
 }
