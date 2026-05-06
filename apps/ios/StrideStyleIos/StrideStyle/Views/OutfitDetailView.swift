@@ -25,13 +25,26 @@ struct OutfitDetailView: View {
 
             RatingView(rating: outfit.rating?.stars ?? 0)
             
-            ForEach(outfit.clothing ?? [], id: \.self) { item in
-                ClothingItemView(clothingItem: item)
-            }
+            // Clothing Sections
+            renderCategorySection(title: "Tops", items: outfit.clothing.tops)
+            renderCategorySection(title: "Bottoms", items: outfit.clothing.bottoms)
+            renderCategorySection(title: "Shoes", items: outfit.clothing.shoes)
+            renderCategorySection(title: "Outerwear", items: outfit.clothing.outerwear)
+            renderCategorySection(title: "Accessories", items: outfit.clothing.accessories)
             
-
             Spacer()
         }
         .padding()
     }
+    
+    @ViewBuilder
+        func renderCategorySection(title: String, items: [ClothingItem]?) -> some View {
+            if let items = items, !items.isEmpty {
+                Section(header: Text(title)) {
+                    ForEach(items) { item in
+                        ClothingItemView(clothingItem: item)
+                    }
+                }
+            }
+        }
 }

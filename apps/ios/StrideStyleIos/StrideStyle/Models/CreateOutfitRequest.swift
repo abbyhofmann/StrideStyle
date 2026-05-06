@@ -10,11 +10,11 @@ import Foundation
 struct CreateOutfitRequest: Codable {
 
     struct Clothing: Codable {
-        let top: String?
-        let bottom: String?
-        let shoe: String?
-        let outerwear: String?
-        let accessories: [String]?
+        let tops: [String]
+        let bottoms: [String]
+        let shoes: [String]
+        let outerwear: [String]
+        let accessories: [String]
     }
 
     struct Activity: Codable {

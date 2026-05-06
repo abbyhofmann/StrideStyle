@@ -12,11 +12,11 @@ struct Outfit: Codable, Identifiable {
     let id: String
 
     struct Clothing: Codable {
-        let top: ClothingItem?
-        let bottom: ClothingItem?
-        let shoe: ClothingItem?
-        let outerwear: ClothingItem?
-        let accessories: [ClothingItem]?
+        let tops: [ClothingItem]
+        let bottoms: [ClothingItem]
+        let shoes: [ClothingItem]
+        let outerwear: [ClothingItem]
+        let accessories: [ClothingItem]
     }
 
     struct Activity: Codable {

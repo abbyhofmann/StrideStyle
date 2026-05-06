@@ -7,7 +7,7 @@ const router = Router();
 
 router.post("/", requireAuth, async (req: AuthRequest, res) => {
   try {
-    // Helpful when debugging mismatched schema vs request shape.
+    // Helpful when debugging mismatched schema vs request shape. todo - remove
     const activityPath: any = (Outfit as any).schema?.path?.("activity");
     console.log("Outfit.activity schema instance:", activityPath?.instance);
 
@@ -16,9 +16,9 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
       userId: req.userId,
     });
     outfit = await outfit.populate([
-      "clothing.top",
-      "clothing.bottom",
-      "clothing.shoe",
+      "clothing.tops",
+      "clothing.bottoms",
+      "clothing.shoes",
       "clothing.outerwear",
       "clothing.accessories",
     ]);
@@ -36,9 +36,9 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
 
 router.get("/me", requireAuth, async (req: AuthRequest, res) => {
   const outfits = await Outfit.find({ userId: req.userId })
-  .populate("clothing.top")
-  .populate("clothing.bottom")
-  .populate("clothing.shoe")
+  .populate("clothing.tops")
+  .populate("clothing.bottoms")
+  .populate("clothing.shoes")
   .populate("clothing.outerwear")
   .populate("clothing.accessories")
   .sort({

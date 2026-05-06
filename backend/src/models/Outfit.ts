@@ -72,10 +72,10 @@ const OutfitSchema = new Schema(
   {
     userId: { type: String, required: true },
     clothing: {
-      top: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
-      bottom: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
-      shoe: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
-      outerwear: { type: Schema.Types.ObjectId, ref: "ClothingItem" },
+      tops: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
+      bottoms: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
+      shoes: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
+      outerwear: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
       accessories: [{ type: Schema.Types.ObjectId, ref: "ClothingItem" }],
     },
     activity: { type: ActivitySchema, required: true },
